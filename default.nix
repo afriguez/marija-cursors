@@ -2,19 +2,16 @@
 let
   buildTheme = name: src:
     stdenvNoCC.mkDerivation {
-      name = "marija-cursors";
-      src = lib.fileset.toSource {
-        root = ./.;
-        fileset = lib.fileset.intersection (lib.fileset.fromSource (lib.sources.cleanSource ./.)) (
-          lib.fileset.unions [
-            ./src
-          ]
-        );
-      };
+      pname = "marija-cursors-${name}";
+      version = "1.0";
+
+      src = src;
+
       installPhase = ''
         mkdir -p $out/share/icons/${name}
-        cp -rv ./src/* $out/share/icons/${name}/
+        cp -rv $src/* $out/share/icons/${name}/
       '';
+
       meta = {
         homepage = "https://github.com/afriguez/marija-cursors";
         description = "Cursor Themes";
