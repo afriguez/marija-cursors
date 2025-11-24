@@ -1,0 +1,6 @@
+[Icon Theme]
+Name=furina
+Comment=Furina cursor theme
+Inherits=Adwaita
+Example=left_ptr
+Directories=cursors
